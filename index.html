@@ -804,6 +804,8 @@ const EX = [
    cue:"Soft elbow, retract the scapula at the back."},
   {id:"f2",  def:"fh", name:"Band Shoulder Rotations", sets:"1", reps:"10", load:"red band", musc:"Rotator cuff, shoulders",
    cue:"Feel for sticky spots, focus the rotation through that area."},
+  {id:"q1",  def:"fh", name:"Quadriceps Stretch, Foot Behind on Chair", sets:"3", reps:"12", load:"bodyweight, hold 3s", musc:"Quads, hip flexors",
+   cue:"Someshan, 2-3\u00d7/week. Rest the stretching leg on a chair behind you. Stance leg far enough forward that the front knee doesn't travel over the toes. Drop the hips straight down, chest and head up \u2014 stretch in the back thigh, effort in the front leg."},
   {id:"f4",  def:"fh", name:"Deep Lunge to Hamstring Stretch", how:"Step into a long lunge, back knee down. Sink the hips forward, then shift back over the rear leg and straighten the front knee to feel the hamstring. Alternate slowly.", sets:"1", reps:"3/3", load:"bodyweight", musc:"Hamstrings, hip flexors"},
   {id:"f5",  def:"fh", name:"Walking Lunges", how:"Long step forward, both knees to roughly 90\\u00b0, back knee just off the floor. Drive through the front heel to stand, then step straight into the next one. Chest tall.", sets:"3", reps:"5/5", load:"bodyweight", musc:"Quads, glutes, hamstrings"},
   {id:"f6",  def:"fh", name:"Gravitron Assisted Pull Ups", how:"Overhand grip wider than shoulders. Kneel or stand on the pad, start from a full hang, pull the elbows down and back until the chin clears the bar, lower all the way. More assist weight = easier.", sets:"1", reps:"12", load:"100 lbs assist", musc:"Lats, biceps"},
@@ -818,8 +820,8 @@ const EX = [
   {id:"r3", def:"wr", name:"Seated Calf Raise", sets:"3", reps:"12", load:"20 lbs", musc:"Calves", cue:"Last time: didn't like free weights."},
   {id:"r4", def:"wr", name:"Seated Dumbbell Shoulder Press", sets:"3", reps:"12", load:"10 lbs", musc:"Shoulders, triceps", cue:"Try 15 lbs this session."},
   {id:"r5", def:"wr", name:"\u201CRow\u201D Shoulder Ext, cable unilateral, sitting", sets:"3", reps:"12", load:"20 lbs", musc:"Rotator cuff, rear delts",
-   cue:"Someshan's app says 2 lbs \u2014 plates don't go under 5, so you run 20."},
-  {id:"r6", def:"wr", name:"Single Arm Bent-Over Dumbbell Row", how:"One hand and knee on a bench, flat back. Row the dumbbell to the hip, elbow close to the body. Lower under control and let the shoulder blade reach forward at the bottom.", sets:"4", reps:"12", load:"20 lbs", musc:"Back, biceps, rear delts"},
+   cue:"Someshan, 3\u00d7/week. Pulley low, sit with legs almost straight. Good posture, pull the handle in with the arm close to the body, finish with the arm parallel to you, then let it back out under control. Moderate to heavy \u2014 always two reps left in the tank. His app says 2 lbs, but plates don't go under 5, so you run 20."},
+  {id:"r6", def:"wr", name:"Single Arm Bent-Over Dumbbell Row", how:"One hand and knee on a bench, flat back. Row the dumbbell to the hip, elbow close to the body. Lower under control and let the shoulder blade reach forward at the bottom.", cue:"Someshan, 3\u00d7/week, prosthetic on. Squeeze the shoulder blade in toward the spine and drive the elbow back toward the ceiling, then straighten the arm down and let the blade slide away again.", sets:"4", reps:"12", load:"20 lbs", musc:"Back, biceps, rear delts"},
   {id:"r7", def:"wr", name:"Olympic Bar Deadlift", how:"Bar over mid-foot, hinge at the hips with a flat back. Brace, then push the floor away and stand tall. Lower by pushing the hips back first.", sets:"2", reps:"10", load:"bar only", musc:"Hamstrings, glutes, lower back"},
 
   // ---- Abagael, Workout #2 (August) ----
@@ -900,7 +902,7 @@ const SECT = {
   f9:"Core", y3:"Core", x4:"Core", x5:"Core", y4:"Core", z5:"Core",
   r2:"Legs", n1:"Legs", n2:"Legs", n3:"Legs", n5:"Legs", f10:"Legs", f5:"Legs", z3:"Legs", r3:"Legs", x8:"Legs",
   r7:"Posterior chain", y2:"Posterior chain", x7:"Posterior chain",
-  x3:"Glutes & hips", y1:"Glutes & hips", x6:"Glutes & hips", y5:"Glutes & hips", f4:"Glutes & hips"
+  x3:"Glutes & hips", y1:"Glutes & hips", x6:"Glutes & hips", y5:"Glutes & hips", f4:"Glutes & hips", q1:"Glutes & hips"
 };
 const SECT_ORDER = ["Shoulders","Back","Chest & arms","Core","Legs","Posterior chain","Glutes & hips"];
 function sectOf(i){ return i.sect || SECT[i.id] || "Other"; }
@@ -966,6 +968,7 @@ const DB = [
   {n:"Jog",z:"Cardio",s:"1",r:"10-15 min",l:"easy pace",m:"Full body, cardio"},
   {n:"Sled Rope Pull",z:"Upper Body",s:"TBD",r:"pull across, walk back",l:"50 lbs (2 \u00d7 25)",m:"Lats, biceps, core, grip"},
   {n:"Sled Push",z:"Legs",s:"TBD",r:"walk across, run back",l:"50 lbs (2 \u00d7 25)",m:"Quads, glutes, conditioning"},
+  {n:"Quadriceps Stretch, Foot Behind on Chair",z:"Mobility/Hip",s:"3",r:"12",l:"bodyweight, hold 3s",m:"Quads, hip flexors"},
   {n:"Prone Leg Curl",z:"Legs",s:"TBD",r:"TBD",l:"45 lbs",m:"Hamstrings"},
   {n:"Seated Leg Extension",z:"Legs",s:"TBD",r:"TBD",l:"45 lbs",m:"Quadriceps"},
   {n:"Elliptical",z:"Cardio",s:"1",r:"15 min",l:"easy pace",m:"Full body, cardio"},
