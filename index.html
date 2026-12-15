@@ -388,6 +388,10 @@ textarea{
   position:absolute;top:7px;right:8px;background:transparent;border:0;
   color:var(--dimmer);font-size:19px;line-height:1;cursor:pointer;padding:3px 5px;
 }
+.buildstamp{
+  font-family:var(--display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dimmer);margin:0 0 8px;
+}
 .pickbar{
   display:flex;align-items:baseline;gap:10px;
   border:1px solid var(--line);border-radius:6px;padding:11px 13px;margin-bottom:9px;
@@ -854,6 +858,12 @@ const EX = [
    musc:"Abs, deep core",
    cue:"Row attachment, use a knee pad. Inhale and brace on the crunch, elbows to the outside of the knee, exhale up."},
   // ---- Abagael, November \u2014 leg machines and the sled ----
+  {id:"g2", def:"wr", name:"Squats (squat rack)", sets:"2", reps:"10", load:"10 lbs each side", musc:"Quads, glutes",
+   how:"Bar on the upper back, not the neck. Feet about shoulder width, toes slightly out. Brace, sit back and down between the hips keeping the chest up, then drive through the whole foot to stand."},
+  {id:"g3", def:"fh", name:"Kettlebell Squat / Shoulder Press", sets:"3", reps:"30 sec", load:"12 lbs", musc:"Quads, glutes, shoulders",
+   how:"Kettlebell at the chest. Squat down, and as you stand drive it overhead in one movement. Lower it back to the chest and go straight into the next rep \u2014 it was part of your Field House circuit, so it runs on the clock rather than a rep count."},
+  {id:"g1", def:"wr", name:"Goblet Squat", sets:"3", reps:"12", load:"30 lbs", musc:"Quads, glutes, core",
+   how:"Hold a dumbbell or kettlebell vertically against the chest, elbows tucked in under it. Feet about shoulder width, toes slightly out. Sit straight down between the hips, elbows tracking inside the knees, chest tall \u2014 the weight at the front is what keeps you upright. Drive up through the whole foot."},
   {id:"n1", def:"wr", name:"Prone Leg Curl", sets:"TBD", reps:"TBD", load:"45 lbs",
    musc:"Hamstrings",
    how:"Lie face down on the combo machine, roller pad just above the heels, hips flat on the bench. Curl the heels toward the glutes, squeeze, then lower slowly. Don't let the hips lift."},
@@ -900,13 +910,14 @@ const SECT = {
   r1:"Back", n4:"Back", r6:"Back", f6:"Back", f7:"Back", z2:"Back",
   f8:"Chest & arms", z4:"Chest & arms",
   f9:"Core", y3:"Core", x4:"Core", x5:"Core", y4:"Core", z5:"Core",
-  r2:"Legs", n1:"Legs", n2:"Legs", n3:"Legs", n5:"Legs", f10:"Legs", f5:"Legs", z3:"Legs", r3:"Legs", x8:"Legs",
+  r2:"Legs", g1:"Legs", g2:"Legs", g3:"Legs", n1:"Legs", n2:"Legs", n3:"Legs", n5:"Legs", f10:"Legs", f5:"Legs", z3:"Legs", r3:"Legs", x8:"Legs",
   r7:"Posterior chain", y2:"Posterior chain", x7:"Posterior chain",
   x3:"Glutes & hips", y1:"Glutes & hips", x6:"Glutes & hips", y5:"Glutes & hips", f4:"Glutes & hips", q1:"Glutes & hips"
 };
 const SECT_ORDER = ["Shoulders","Back","Chest & arms","Core","Legs","Posterior chain","Glutes & hips"];
 function sectOf(i){ return i.sect || SECT[i.id] || "Other"; }
 
+const BUILD = "2026-12-15 \u00b7 42 exercises";
 const MAX_PICKS = 10;
 
 /* Zones from the Surprise pool map onto the same sections the lifts use. */
@@ -969,6 +980,7 @@ const DB = [
   {n:"Sled Rope Pull",z:"Upper Body",s:"TBD",r:"pull across, walk back",l:"50 lbs (2 \u00d7 25)",m:"Lats, biceps, core, grip"},
   {n:"Sled Push",z:"Legs",s:"TBD",r:"walk across, run back",l:"50 lbs (2 \u00d7 25)",m:"Quads, glutes, conditioning"},
   {n:"Quadriceps Stretch, Foot Behind on Chair",z:"Mobility/Hip",s:"3",r:"12",l:"bodyweight, hold 3s",m:"Quads, hip flexors"},
+  {n:"Goblet Squat",z:"Legs",s:"3",r:"12",l:"30 lbs",m:"Quads, glutes, core"},
   {n:"Prone Leg Curl",z:"Legs",s:"TBD",r:"TBD",l:"45 lbs",m:"Hamstrings"},
   {n:"Seated Leg Extension",z:"Legs",s:"TBD",r:"TBD",l:"45 lbs",m:"Quadriceps"},
   {n:"Elliptical",z:"Cardio",s:"1",r:"15 min",l:"easy pace",m:"Full body, cardio"},
@@ -1872,6 +1884,10 @@ function render(){
       main.appendChild(mb);
     }
 
+    const bs=document.createElement("div"); bs.className="buildstamp";
+    bs.textContent="build "+BUILD;
+    main.appendChild(bs);
+
     const n=picked().length;
     const bar=document.createElement("div"); bar.className="pickbar"+(n>=MAX_PICKS?" full":"");
     bar.innerHTML='<b></b><span></span>';
@@ -2273,7 +2289,7 @@ function render(){
 }
 
 function updateFootNote(){
-  elFoot.textContent = Store.label();
+  elFoot.textContent = Store.label() + "  \u00b7  build " + BUILD;
 }
 
 /* ---------------- export ---------------- */
